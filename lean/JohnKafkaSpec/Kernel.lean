@@ -24,6 +24,9 @@ private def formatAction (a : Action) : String :=
 
 def main (args : List String) : IO UInt32 := do
   match args with
+  | ["--version"] | ["-V"] =>
+    IO.println "john-kafka-kernel 0.1.1"
+    return 0
   | ["self-check"] =>
     let a1 := decideSurfaceAction .streaming 5 10
     let a2 := decideSurfaceAction .edit 1 0

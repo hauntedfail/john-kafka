@@ -24,6 +24,8 @@ orientation:
     - lean/lakefile.toml
     - registry/rules.json
     - registry/corpus.json
+    - .github/workflows/ci.yml
+    - .github/workflows/release.yml
   require_committed_spec: true
   max_review_age_days: 90
 
@@ -114,7 +116,15 @@ verify:
       cmd: "cargo run --quiet -- --require-kernel prove-kernel"
       kind: custom
       timeout_seconds: 60
-  check_ci_parity: false
+    - name: compile-card
+      cmd: "cargo run --quiet -- compile-card"
+      kind: custom
+      timeout_seconds: 60
+    - name: python-syntax
+      cmd: "python3 -m py_compile scripts/audit_honcho.py"
+      kind: lint
+      timeout_seconds: 30
+  check_ci_parity: true
 
 invariants:
   forbid_secrets: true
@@ -183,3 +193,24 @@ proofs:
         - JohnKafkaSpec.promotion_requires_zero_fp
         - JohnKafkaSpec.promotion_requires_tp
         - JohnKafkaSpec.nonzero_fp_blocks_promotion
+
+workflow:
+  enabled_contracts:
+    - plan
+    - scope
+    - authority
+    - stage
+    - sawyer
+    - review_closure
+  require_plan_receipt: false
+  toolchain_pin_files:
+    - Cargo.toml
+    - Cargo.lock
+    - lean/lean-toolchain
+  test_runners:
+    - name: cargo-test
+      parser: cargo_test
+      require_nonzero: true
+    - name: lean-proofs
+      parser: lake
+      require_nonzero: false

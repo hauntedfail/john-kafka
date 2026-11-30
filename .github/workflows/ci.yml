@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Install elan (Lean 4)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(tr -d '[:space:]' < lean/lean-toolchain)"
+          "$HOME/.elan/bin/elan" default "$(tr -d '[:space:]' < lean/lean-toolchain)"
+      - name: Build Lean 4 proofs and kernel self-check
+        run: cd lean && lake build && ./.lake/build/bin/john-kafka-kernel self-check
+      - name: Lint (clippy)
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Test (unit, integration, and Lean parity)
+        run: cargo test
+      - name: Falsification corpus gate (eval-rules)
+        run: cargo run --quiet -- --require-kernel eval-rules
+      - name: Rust vs Lean 4 parity gate (prove-kernel)
+        run: cargo run --quiet -- --require-kernel prove-kernel
+      - name: Compile rule card smoke check
+        run: cargo run --quiet -- compile-card
+      - name: Python auditor syntax check
+        run: python3 -m py_compile scripts/audit_honcho.py
+
+  verify-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Install elan (Lean 4)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri https://raw.githubusercontent.com/leanprover/elan/master/elan-init.ps1 -OutFile elan-init.ps1
+          .\elan-init.ps1 -NoPrompt $true -DefaultToolchain none
+          $elanBin = Join-Path $env:USERPROFILE ".elan\bin"
+          Add-Content -Path $env:GITHUB_PATH -Value $elanBin
+          $tc = (Get-Content -Raw lean/lean-toolchain).Trim()
+          & (Join-Path $elanBin "elan.exe") toolchain install $tc
+          & (Join-Path $elanBin "elan.exe") default $tc
+      - name: Build Lean 4 proofs and kernel self-check
+        shell: pwsh
+        run: |
+          Push-Location lean
+          lake build
+          & .\.lake\build\bin\john-kafka-kernel.exe self-check
+          Pop-Location
+      - name: Lint (clippy)
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Test (unit, integration, and Lean parity)
+        run: cargo test
+      - name: Falsification corpus gate (eval-rules)
+        run: cargo run --quiet -- --require-kernel eval-rules
+      - name: Rust vs Lean 4 parity gate (prove-kernel)
+        run: cargo run --quiet -- --require-kernel prove-kernel
+      - name: Compile rule card smoke check
+        run: cargo run --quiet -- compile-card
+      - name: Python auditor syntax check
+        run: python -m py_compile scripts/audit_honcho.py

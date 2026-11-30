@@ -1,0 +1,168 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to build and publish (e.g. v0.1.1)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            asset: john-kafka-darwin-arm64
+            bin: target/release/john-kafka
+            kernel_asset: john-kafka-kernel-darwin-arm64
+            kernel_bin: lean/.lake/build/bin/john-kafka-kernel
+          - os: ubuntu-latest
+            asset: john-kafka-linux-amd64
+            bin: target/release/john-kafka
+            kernel_asset: john-kafka-kernel-linux-amd64
+            kernel_bin: lean/.lake/build/bin/john-kafka-kernel
+          - os: windows-latest
+            asset: john-kafka-windows-amd64.exe
+            bin: target/release/john-kafka.exe
+            kernel_asset: john-kafka-kernel-windows-amd64.exe
+            kernel_bin: lean/.lake/build/bin/john-kafka-kernel.exe
+    runs-on: ${{ matrix.os }}
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Validate tag and checkout exact tag commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            git fetch --depth=1 --no-tags origin "refs/tags/$TAG:refs/tags/$TAG"
+            git checkout --detach "refs/tags/$TAG^{commit}"
+          fi
+          expected="${TAG#v}"
+          actual="$(awk -F'"' '/^version = "/ { print $2; exit }' Cargo.toml)"
+          if [[ "$actual" != "$expected" ]]; then
+            echo "Cargo.toml version ($actual) does not match tag ($TAG)" >&2
+            exit 1
+          fi
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install elan (Unix)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(tr -d '[:space:]' < lean/lean-toolchain)"
+          "$HOME/.elan/bin/elan" default "$(tr -d '[:space:]' < lean/lean-toolchain)"
+      - name: Install elan (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri https://raw.githubusercontent.com/leanprover/elan/master/elan-init.ps1 -OutFile elan-init.ps1
+          .\elan-init.ps1 -NoPrompt $true -DefaultToolchain none
+          $elanBin = Join-Path $env:USERPROFILE ".elan\bin"
+          Add-Content -Path $env:GITHUB_PATH -Value $elanBin
+          $tc = (Get-Content -Raw lean/lean-toolchain).Trim()
+          & (Join-Path $elanBin "elan.exe") toolchain install $tc
+          & (Join-Path $elanBin "elan.exe") default $tc
+      - name: Build Lean 4 decision kernel
+        shell: bash
+        run: cd lean && lake build john-kafka-kernel
+      - name: Build release binary
+        shell: bash
+        run: cargo build --release --locked
+      - name: Verify release binaries and stage assets
+        shell: bash
+        env:
+          BIN_PATH: ${{ matrix.bin }}
+          ASSET_NAME: ${{ matrix.asset }}
+          KERNEL_BIN_PATH: ${{ matrix.kernel_bin }}
+          KERNEL_ASSET_NAME: ${{ matrix.kernel_asset }}
+        run: |
+          set -euo pipefail
+          out="$("./$BIN_PATH" --version)"
+          echo "Built: $out"
+          [[ "$out" == "john-kafka ${TAG#v}" ]]
+          kout="$("./$KERNEL_BIN_PATH" --version)"
+          echo "Built kernel: $kout"
+          [[ "$kout" == "john-kafka-kernel ${TAG#v}" ]]
+          check="$("./$KERNEL_BIN_PATH" self-check)"
+          [[ "$check" == "KERNEL_OK" ]]
+          mkdir -p dist
+          cp "$BIN_PATH" "dist/$ASSET_NAME"
+          cp "$KERNEL_BIN_PATH" "dist/$KERNEL_ASSET_NAME"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: |
+            dist/${{ matrix.asset }}
+            dist/${{ matrix.kernel_asset }}
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Compute and verify SHA256SUMS
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          cd dist
+          chmod +x john-kafka-darwin-arm64 john-kafka-linux-amd64 john-kafka-kernel-darwin-arm64 john-kafka-kernel-linux-amd64
+          sha256sum \
+            john-kafka-darwin-arm64 john-kafka-linux-amd64 john-kafka-windows-amd64.exe \
+            john-kafka-kernel-darwin-arm64 john-kafka-kernel-linux-amd64 john-kafka-kernel-windows-amd64.exe \
+            > SHA256SUMS
+          sha256sum --check SHA256SUMS
+          cat SHA256SUMS
+      - name: Publish GitHub Release
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              --repo "$GITHUB_REPOSITORY" \
+              dist/john-kafka-darwin-arm64 \
+              dist/john-kafka-linux-amd64 \
+              dist/john-kafka-windows-amd64.exe \
+              dist/john-kafka-kernel-darwin-arm64 \
+              dist/john-kafka-kernel-linux-amd64 \
+              dist/john-kafka-kernel-windows-amd64.exe \
+              dist/SHA256SUMS \
+              --clobber
+          else
+            gh release create "$TAG" \
+              --repo "$GITHUB_REPOSITORY" \
+              dist/john-kafka-darwin-arm64 \
+              dist/john-kafka-linux-amd64 \
+              dist/john-kafka-windows-amd64.exe \
+              dist/john-kafka-kernel-darwin-arm64 \
+              dist/john-kafka-kernel-linux-amd64 \
+              dist/john-kafka-kernel-windows-amd64.exe \
+              dist/SHA256SUMS \
+              --verify-tag \
+              --title "John Kafka $TAG" \
+              --generate-notes
+          fi

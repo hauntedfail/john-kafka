@@ -13,6 +13,7 @@ John Kafka (`john-kafka`) is a native Rust verification engine (sub-10ms cold st
 - Empirical benchmark harness and results: [benchmarks/run_m0_benchmark.py](benchmarks/run_m0_benchmark.py), [benchmarks/m0-results.json](benchmarks/m0-results.json)
 - Formal proof kernel: [lean/lakefile.toml](lean/lakefile.toml) (`JohnKafkaSpec` + `john-kafka-kernel`)
 - Async Honcho auditor: [scripts/audit_honcho.py](scripts/audit_honcho.py)
+- CI & release pipelines: [.github/workflows/ci.yml](.github/workflows/ci.yml), [.github/workflows/release.yml](.github/workflows/release.yml)
 
 ## Enforced Architecture DAG (`src/`)
 

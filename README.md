@@ -22,3 +22,8 @@ cargo build --release
 ./target/release/john-kafka compile-card
 ./target/release/john-kafka --require-kernel check path/to/file.md --surface edit
 ```
+
+## CI & Releases
+
+- [`.github/workflows/ci.yml`](.github/workflows/ci.yml) verifies Lean 4 proofs, `john-kafka-kernel self-check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, `eval-rules`, `prove-kernel`, `compile-card`, and Python auditor syntax across Ubuntu, macOS, and Windows (mirrored by `verify.check_ci_parity: true` in [`.birkin/config.yaml`](.birkin/config.yaml)).
+- [`.github/workflows/release.yml`](.github/workflows/release.yml) builds and verifies signed tag releases (`v*`) for `darwin-arm64`, `linux-amd64`, and `windows-amd64.exe` with `SHA256SUMS`.

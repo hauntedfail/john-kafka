@@ -1,9 +1,11 @@
 [package]
 name = "john-kafka"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Deterministic Rust engine and Lean 4 formal decision kernel for eliminating Japanese AI-isms and AI prose calques across multi-agent harnesses."
 license = "MIT"
+repository = "https://github.com/hauntedfail/john-kafka"
+homepage = "https://github.com/hauntedfail/john-kafka"
 
 [dependencies]
 clap = { version = "4", features = ["derive"] }

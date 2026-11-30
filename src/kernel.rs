@@ -6,6 +6,11 @@ use std::env;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
+#[cfg(windows)]
+const KERNEL_BIN_NAME: &str = "john-kafka-kernel.exe";
+#[cfg(not(windows))]
+const KERNEL_BIN_NAME: &str = "john-kafka-kernel";
+
 pub fn resolve_kernel_bin(repo_root: Option<&Path>) -> Option<PathBuf> {
     if let Ok(explicit) = env::var("JOHN_KAFKA_KERNEL") {
         let p = PathBuf::from(explicit);
@@ -14,26 +19,26 @@ pub fn resolve_kernel_bin(repo_root: Option<&Path>) -> Option<PathBuf> {
         }
     }
     if let Some(root) = repo_root {
-        let candidate = root.join("lean/.lake/build/bin/john-kafka-kernel");
+        let candidate = root.join("lean/.lake/build/bin").join(KERNEL_BIN_NAME);
         if candidate.is_file() {
             return Some(candidate);
         }
     }
     if let Ok(exe) = env::current_exe() {
         if let Some(dir) = exe.parent() {
-            let sibling = dir.join("john-kafka-kernel");
+            let sibling = dir.join(KERNEL_BIN_NAME);
             if sibling.is_file() {
                 return Some(sibling);
             }
             if let Some(ancestor) = dir.parent().and_then(|p| p.parent()) {
-                let candidate = ancestor.join("lean/.lake/build/bin/john-kafka-kernel");
+                let candidate = ancestor.join("lean/.lake/build/bin").join(KERNEL_BIN_NAME);
                 if candidate.is_file() {
                     return Some(candidate);
                 }
             }
         }
     }
-    let cwd_candidate = PathBuf::from("lean/.lake/build/bin/john-kafka-kernel");
+    let cwd_candidate = PathBuf::from("lean/.lake/build/bin").join(KERNEL_BIN_NAME);
     if cwd_candidate.is_file() {
         return Some(cwd_candidate);
     }
