@@ -1,0 +1,185 @@
+# John Kafka Project Specification (.birkin/config.yaml)
+version: 1
+
+project:
+  name: john-kafka
+  languages:
+    - rust
+    - lean
+  exclude_globs:
+    - ".git/**"
+    - "**/.git/**"
+    - "**/target/**"
+    - "**/.lake/**"
+    - "**/.birkin/ledger/**"
+
+orientation:
+  entry_docs:
+    - AGENTS.md
+  max_entry_doc_lines: 140
+  verify_markdown_links: true
+  required_docs:
+    - README.md
+    - LICENSE
+    - lean/lakefile.toml
+    - registry/rules.json
+    - registry/corpus.json
+  require_committed_spec: true
+  max_review_age_days: 90
+
+architecture:
+  max_file_lines: 600
+  file_line_exemptions: []
+  layers:
+    - name: core
+      paths:
+        - "src/constants.rs"
+      allowed_dependencies: []
+      remediation: "Layer 0 core modules must not depend on internal modules."
+    - name: models
+      paths:
+        - "src/models.rs"
+      allowed_dependencies:
+        - core
+      remediation: "Model modules may only depend on core."
+    - name: utils
+      paths:
+        - "src/normalizer.rs"
+        - "src/kernel.rs"
+      allowed_dependencies:
+        - core
+        - models
+      remediation: "Utility modules may only depend on core and models."
+    - name: engines
+      paths:
+        - "src/detector.rs"
+        - "src/compiler.rs"
+      allowed_dependencies:
+        - core
+        - models
+        - utils
+      remediation: "Engine modules may only depend on core, models, and utils."
+    - name: orchestration
+      paths:
+        - "src/invariant.rs"
+        - "src/eval.rs"
+      allowed_dependencies:
+        - core
+        - models
+        - utils
+        - engines
+      remediation: "Orchestration modules may only depend on lower layers."
+    - name: cli
+      paths:
+        - "src/cli.rs"
+        - "src/lib.rs"
+        - "src/main.rs"
+      allowed_dependencies:
+        - core
+        - models
+        - utils
+        - engines
+        - orchestration
+      remediation: "CLI modules compose lower layers only."
+  forbidden_imports:
+    - id: no-network-in-rust-core
+      from_globs:
+        - "src/**/*.rs"
+      forbid_patterns:
+        - "ureq*"
+        - "reqwest*"
+        - "hyper*"
+      message: "John Kafka Rust core must stay strictly offline and deterministic."
+      remediation: "Keep network I/O isolated to async auditor scripts."
+
+verify:
+  commands:
+    - name: lean-proofs
+      cmd: "cd lean && lake build && ./.lake/build/bin/john-kafka-kernel self-check"
+      kind: build
+      timeout_seconds: 180
+    - name: cargo-clippy
+      cmd: "cargo clippy --all-targets -- -D warnings"
+      kind: lint
+      timeout_seconds: 180
+    - name: cargo-test
+      cmd: "cargo test"
+      kind: test
+      timeout_seconds: 180
+    - name: eval-rules
+      cmd: "cargo run --quiet -- --require-kernel eval-rules"
+      kind: custom
+      timeout_seconds: 60
+    - name: prove-kernel
+      cmd: "cargo run --quiet -- --require-kernel prove-kernel"
+      kind: custom
+      timeout_seconds: 60
+  check_ci_parity: false
+
+invariants:
+  forbid_secrets: true
+  secret_exempt_globs:
+    - "tests/**"
+    - "benchmarks/**"
+  english_prose_only: false
+  forbid_debug_leftovers: true
+  custom_regex_rules:
+    - id: no-sorry-in-lean
+      globs:
+        - "lean/**/*.lean"
+      pattern: "\\bsorry\\b"
+      severity: error
+      message: "Unproved sorry placeholder found in Lean 4 formal specification."
+      remediation: "Complete the formal proof without sorry."
+      examples_pass:
+        - "theorem streaming_never_blocks (h s : Nat) : decideSurfaceAction .streaming h s ≠ .block := by dsimp [decideSurfaceAction]; split <;> simp"
+      examples_fail:
+        - "theorem broken : True := by sorry"
+    - id: no-println-in-engines
+      globs:
+        - "src/constants.rs"
+        - "src/models.rs"
+        - "src/normalizer.rs"
+        - "src/kernel.rs"
+        - "src/detector.rs"
+        - "src/compiler.rs"
+        - "src/invariant.rs"
+        - "src/eval.rs"
+      pattern: "\\bprintln!\\s*\\("
+      severity: error
+      message: "Non-CLI modules must return structured data rather than calling println!()."
+      remediation: "Return structured reports to src/cli.rs."
+      examples_pass:
+        - "Ok(report)"
+      examples_fail:
+        - "println!(\"debug\");"
+
+proofs:
+  timeout_seconds: 120
+  require_zero_sorry: true
+  require_standard_axioms_only: true
+  prove_architecture: true
+  require_bound_specs: true
+  lean_projects:
+    - name: john-kafka-spec
+      dir: lean
+      modules: [JohnKafkaSpec]
+      bindings:
+        - src/kernel.rs
+        - src/detector.rs
+        - src/invariant.rs
+        - src/eval.rs
+        - tests/integration_proof_of_life.rs
+      parity_cmd: "cargo run --quiet -- --require-kernel prove-kernel"
+      theorems:
+        - JohnKafkaSpec.exclusion_dominates_ban
+        - JohnKafkaSpec.streaming_never_blocks
+        - JohnKafkaSpec.edit_blocks_iff_hard_ban
+        - JohnKafkaSpec.non_streaming_rewrites_iff_hard_ban
+        - JohnKafkaSpec.rewrite_admissible_iff_all_invariants
+        - JohnKafkaSpec.nonzero_hard_ban_rejects_rewrite
+        - JohnKafkaSpec.broken_negation_rejects_rewrite
+        - JohnKafkaSpec.pronoun_drift_rejects_rewrite
+        - JohnKafkaSpec.promotion_requires_zero_fp
+        - JohnKafkaSpec.promotion_requires_tp
+        - JohnKafkaSpec.nonzero_fp_blocks_promotion

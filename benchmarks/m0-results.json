@@ -1,0 +1,887 @@
+{
+  "project": "john-kafka",
+  "benchmark_version": "m0-v1",
+  "corpus_size": 100,
+  "tier1_hard_only": {
+    "n": 100,
+    "tp": 24,
+    "fp": 0,
+    "tn": 50,
+    "fn": 26,
+    "precision": 1.0,
+    "recall": 0.48,
+    "f1": 0.6486,
+    "fpr_examples_pass": 0.0,
+    "by_category": {
+      "pass_human": {
+        "total": 25,
+        "flagged": 0
+      },
+      "pass_sister": {
+        "total": 15,
+        "flagged": 0
+      },
+      "pass_hard_negative": {
+        "total": 10,
+        "flagged": 0
+      },
+      "fail_hard_ban": {
+        "total": 25,
+        "flagged": 24
+      },
+      "fail_syntax_calque": {
+        "total": 25,
+        "flagged": 0
+      }
+    },
+    "fp_ids": [],
+    "fn_ids": [
+      "fail-hb-14",
+      "fail-syn-01",
+      "fail-syn-02",
+      "fail-syn-03",
+      "fail-syn-04",
+      "fail-syn-05",
+      "fail-syn-06",
+      "fail-syn-07",
+      "fail-syn-08",
+      "fail-syn-09",
+      "fail-syn-10",
+      "fail-syn-11",
+      "fail-syn-12",
+      "fail-syn-13",
+      "fail-syn-14",
+      "fail-syn-15",
+      "fail-syn-16",
+      "fail-syn-17",
+      "fail-syn-18",
+      "fail-syn-19",
+      "fail-syn-20",
+      "fail-syn-21",
+      "fail-syn-22",
+      "fail-syn-23",
+      "fail-syn-24",
+      "fail-syn-25"
+    ],
+    "p50_ms": 0.02,
+    "p95_ms": 0.03,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost_per_1k_usd": 0.0,
+    "json_valid_count": null
+  },
+  "tier1_prefilter": {
+    "n": 100,
+    "tp": 48,
+    "fp": 4,
+    "tn": 46,
+    "fn": 2,
+    "precision": 0.9231,
+    "recall": 0.96,
+    "f1": 0.9412,
+    "fpr_examples_pass": 0.08,
+    "by_category": {
+      "pass_human": {
+        "total": 25,
+        "flagged": 0
+      },
+      "pass_sister": {
+        "total": 15,
+        "flagged": 0
+      },
+      "pass_hard_negative": {
+        "total": 10,
+        "flagged": 4
+      },
+      "fail_hard_ban": {
+        "total": 25,
+        "flagged": 24
+      },
+      "fail_syntax_calque": {
+        "total": 25,
+        "flagged": 24
+      }
+    },
+    "fp_ids": [
+      "pass-trap-03",
+      "pass-trap-04",
+      "pass-trap-05",
+      "pass-trap-10"
+    ],
+    "fn_ids": [
+      "fail-hb-14",
+      "fail-syn-18"
+    ],
+    "p50_ms": 0.02,
+    "p95_ms": 0.03,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost_per_1k_usd": 0.0,
+    "json_valid_count": null
+  },
+  "tier2_full_scan": {
+    "group/chloe": {
+      "n": 100,
+      "tp": 48,
+      "fp": 0,
+      "tn": 50,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.96,
+      "f1": 0.9796,
+      "fpr_examples_pass": 0.0,
+      "by_category": {
+        "pass_human": {
+          "total": 25,
+          "flagged": 0
+        },
+        "pass_sister": {
+          "total": 15,
+          "flagged": 0
+        },
+        "pass_hard_negative": {
+          "total": 10,
+          "flagged": 0
+        },
+        "fail_hard_ban": {
+          "total": 25,
+          "flagged": 24
+        },
+        "fail_syntax_calque": {
+          "total": 25,
+          "flagged": 24
+        }
+      },
+      "fp_ids": [],
+      "fn_ids": [
+        "fail-hb-24",
+        "fail-syn-01"
+      ],
+      "p50_ms": 1877.55,
+      "p95_ms": 2726.05,
+      "prompt_tokens": 49171,
+      "completion_tokens": 47832,
+      "cost_per_1k_usd": 0.2883,
+      "json_valid_count": 99
+    },
+    "group/yvng": {
+      "n": 100,
+      "tp": 47,
+      "fp": 0,
+      "tn": 50,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.94,
+      "f1": 0.9691,
+      "fpr_examples_pass": 0.0,
+      "by_category": {
+        "pass_human": {
+          "total": 25,
+          "flagged": 0
+        },
+        "pass_sister": {
+          "total": 15,
+          "flagged": 0
+        },
+        "pass_hard_negative": {
+          "total": 10,
+          "flagged": 0
+        },
+        "fail_hard_ban": {
+          "total": 25,
+          "flagged": 23
+        },
+        "fail_syntax_calque": {
+          "total": 25,
+          "flagged": 24
+        }
+      },
+      "fp_ids": [],
+      "fn_ids": [
+        "fail-hb-05",
+        "fail-hb-14",
+        "fail-syn-01"
+      ],
+      "p50_ms": 3049.02,
+      "p95_ms": 5679.65,
+      "prompt_tokens": 53387,
+      "completion_tokens": 17319,
+      "cost_per_1k_usd": 0.184,
+      "json_valid_count": 100
+    },
+    "group/dior": {
+      "n": 100,
+      "tp": 48,
+      "fp": 0,
+      "tn": 50,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.96,
+      "f1": 0.9796,
+      "fpr_examples_pass": 0.0,
+      "by_category": {
+        "pass_human": {
+          "total": 25,
+          "flagged": 0
+        },
+        "pass_sister": {
+          "total": 15,
+          "flagged": 0
+        },
+        "pass_hard_negative": {
+          "total": 10,
+          "flagged": 0
+        },
+        "fail_hard_ban": {
+          "total": 25,
+          "flagged": 25
+        },
+        "fail_syntax_calque": {
+          "total": 25,
+          "flagged": 23
+        }
+      },
+      "fp_ids": [],
+      "fn_ids": [
+        "fail-syn-01",
+        "fail-syn-02"
+      ],
+      "p50_ms": 3342.31,
+      "p95_ms": 4520.9,
+      "prompt_tokens": 984121,
+      "completion_tokens": 18589,
+      "cost_per_1k_usd": 16.156,
+      "json_valid_count": 100
+    }
+  },
+  "tier2_cascaded_after_tier1": {
+    "group/chloe": {
+      "n": 100,
+      "tp": 47,
+      "fp": 0,
+      "tn": 50,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.94,
+      "f1": 0.9691,
+      "fpr_examples_pass": 0.0,
+      "by_category": {
+        "pass_human": {
+          "total": 25,
+          "flagged": 0
+        },
+        "pass_sister": {
+          "total": 15,
+          "flagged": 0
+        },
+        "pass_hard_negative": {
+          "total": 10,
+          "flagged": 0
+        },
+        "fail_hard_ban": {
+          "total": 25,
+          "flagged": 24
+        },
+        "fail_syntax_calque": {
+          "total": 25,
+          "flagged": 23
+        }
+      },
+      "fp_ids": [],
+      "fn_ids": [
+        "fail-hb-14",
+        "fail-syn-01",
+        "fail-syn-18"
+      ],
+      "p50_ms": 1877.55,
+      "p95_ms": 1877.55,
+      "prompt_tokens": 13767,
+      "completion_tokens": 13392,
+      "cost_per_1k_usd": 0.0807,
+      "json_valid_count": null,
+      "escalated_count": 28
+    },
+    "group/yvng": {
+      "n": 100,
+      "tp": 47,
+      "fp": 0,
+      "tn": 50,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.94,
+      "f1": 0.9691,
+      "fpr_examples_pass": 0.0,
+      "by_category": {
+        "pass_human": {
+          "total": 25,
+          "flagged": 0
+        },
+        "pass_sister": {
+          "total": 15,
+          "flagged": 0
+        },
+        "pass_hard_negative": {
+          "total": 10,
+          "flagged": 0
+        },
+        "fail_hard_ban": {
+          "total": 25,
+          "flagged": 24
+        },
+        "fail_syntax_calque": {
+          "total": 25,
+          "flagged": 23
+        }
+      },
+      "fp_ids": [],
+      "fn_ids": [
+        "fail-hb-14",
+        "fail-syn-01",
+        "fail-syn-18"
+      ],
+      "p50_ms": 3049.02,
+      "p95_ms": 3049.02,
+      "prompt_tokens": 14948,
+      "completion_tokens": 4849,
+      "cost_per_1k_usd": 0.0515,
+      "json_valid_count": null,
+      "escalated_count": 28
+    },
+    "group/dior": {
+      "n": 100,
+      "tp": 46,
+      "fp": 0,
+      "tn": 50,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.92,
+      "f1": 0.9583,
+      "fpr_examples_pass": 0.0,
+      "by_category": {
+        "pass_human": {
+          "total": 25,
+          "flagged": 0
+        },
+        "pass_sister": {
+          "total": 15,
+          "flagged": 0
+        },
+        "pass_hard_negative": {
+          "total": 10,
+          "flagged": 0
+        },
+        "fail_hard_ban": {
+          "total": 25,
+          "flagged": 24
+        },
+        "fail_syntax_calque": {
+          "total": 25,
+          "flagged": 22
+        }
+      },
+      "fp_ids": [],
+      "fn_ids": [
+        "fail-hb-14",
+        "fail-syn-01",
+        "fail-syn-02",
+        "fail-syn-18"
+      ],
+      "p50_ms": 3342.31,
+      "p95_ms": 3342.31,
+      "prompt_tokens": 275553,
+      "completion_tokens": 5204,
+      "cost_per_1k_usd": 4.5236,
+      "json_valid_count": null,
+      "escalated_count": 28
+    }
+  },
+  "tier3_cascaded_frontier": {
+    "group/lvmh": {
+      "n": 100,
+      "tp": 48,
+      "fp": 0,
+      "tn": 50,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.96,
+      "f1": 0.9796,
+      "fpr_examples_pass": 0.0,
+      "by_category": {
+        "pass_human": {
+          "total": 25,
+          "flagged": 0
+        },
+        "pass_sister": {
+          "total": 15,
+          "flagged": 0
+        },
+        "pass_hard_negative": {
+          "total": 10,
+          "flagged": 0
+        },
+        "fail_hard_ban": {
+          "total": 25,
+          "flagged": 24
+        },
+        "fail_syntax_calque": {
+          "total": 25,
+          "flagged": 24
+        }
+      },
+      "fp_ids": [],
+      "fn_ids": [
+        "fail-hb-14",
+        "fail-syn-18"
+      ],
+      "p50_ms": 6698.88,
+      "p95_ms": 8956.27,
+      "prompt_tokens": 251389,
+      "completion_tokens": 9848,
+      "cost_per_1k_usd": 9.0189,
+      "json_valid_count": 28,
+      "escalated_count": 28,
+      "skipped_llm_pct": 72.0
+    },
+    "group/astral": {
+      "n": 100,
+      "tp": 48,
+      "fp": 0,
+      "tn": 50,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.96,
+      "f1": 0.9796,
+      "fpr_examples_pass": 0.0,
+      "by_category": {
+        "pass_human": {
+          "total": 25,
+          "flagged": 0
+        },
+        "pass_sister": {
+          "total": 15,
+          "flagged": 0
+        },
+        "pass_hard_negative": {
+          "total": 10,
+          "flagged": 0
+        },
+        "fail_hard_ban": {
+          "total": 25,
+          "flagged": 24
+        },
+        "fail_syntax_calque": {
+          "total": 25,
+          "flagged": 24
+        }
+      },
+      "fp_ids": [],
+      "fn_ids": [
+        "fail-hb-14",
+        "fail-syn-18"
+      ],
+      "p50_ms": 3618.04,
+      "p95_ms": 5385.52,
+      "prompt_tokens": 159311,
+      "completion_tokens": 1189,
+      "cost_per_1k_usd": 13.2205,
+      "json_valid_count": 28,
+      "escalated_count": 28,
+      "skipped_llm_pct": 72.0
+    }
+  },
+  "tier4_rewrite_invariant_poc": {
+    "rewrite_models": {
+      "group/dior": {
+        "total": 8,
+        "admissible_pass": 8,
+        "pass_rate": 1.0,
+        "p50_ms": 3486.3,
+        "details": [
+          {
+            "orig": "私は /srv/app/repo の `config.yaml` を確認して、台帳の 3 件の記録が commit a1b2c3d で壊れていないことを確認したよ。",
+            "cand": "私は /srv/app/repo の `config.yaml` を確認して、一覧の 3 件の記録が commit a1b2c3d で壊れていないことを確認したよ。",
+            "admissible": true,
+            "checks": {
+              "hard_ban_zero": true,
+              "numbers_ok": true,
+              "urls_ok": true,
+              "paths_ok": true,
+              "shas_ok": true,
+              "code_spans_ok": true,
+              "negation_ok": true,
+              "first_person_ok": true
+            },
+            "ms": 3697.6
+          },
+          {
+            "orig": "週次パーソナル台帳ダイジェストの集計が完了し、12 件の更新と 0 件のエラーを確認した。",
+            "cand": "週次パーソナル記録ダイジェストの集計が完了し、12 件の更新と 0 件のエラーを確認した。",
+            "admissible": true,
+            "checks": {
+              "hard_ban_zero": true,
+              "numbers_ok": true,
+              "urls_ok": true,
+              "paths_ok": true,
+              "shas_ok": true,
+              "code_spans_ok": true,
+              "negation_ok": true,
+              "first_person_ok": true
+            },
+            "ms": 3183.2
+          },
+          {
+            "orig": "マニュアル類の正本は https://example.invalid/reports/12345 ではなく git/docs に置いてあるよ。",
+            "cand": "マニュアル類の原本は https://example.invalid/reports/12345 ではなく git/docs に置いてあるよ。",
+            "admissible": true,
+            "checks": {
+              "hard_ban_zero": true,
+              "numbers_ok": true,
+              "urls_ok": true,
+              "paths_ok": true,
+              "shas_ok": true,
+              "code_spans_ok": true,
+              "negation_ok": true,
+              "first_person_ok": true
+            },
+            "ms": 2596.1
+          },
+          {
+            "orig": "ツリーの葉がまだ 2 件未完了なので、親タスク `task-09` を完了扱いにできない。",
+            "cand": "ツリーの末端がまだ 2 件未完了なので、親タスク `task-09` を完了扱いにできない。",
+            "admissible": true,
+            "checks": {
+              "hard_ban_zero": true,
+              "numbers_ok": true,
+              "urls_ok": true,
+              "paths_ok": true,
+              "shas_ok": true,
+              "code_spans_ok": true,
+              "negation_ok": true,
+              "first_person_ok": true
+            },
+            "ms": 3912.8
+          },
+          {
+            "orig": "この検証を省くと /var/log/app.log にエラーを出さず監視が静かに壊れる恐れがあり、私は見過ごせない。",
+            "cand": "この検証を省くと /var/log/app.log にエラーを出さず監視が失敗する恐れがあり、私は見過ごせない。",
+            "admissible": true,
+            "checks": {
+              "hard_ban_zero": true,
+              "numbers_ok": true,
+              "urls_ok": true,
+              "paths_ok": true,
+              "shas_ok": true,
+              "code_spans_ok": true,
+              "negation_ok": true,
+              "first_person_ok": true
+            },
+            "ms": 4920.5
+          },
+          {
+            "orig": "今回の調査で `cache_ttl` の 45% の劣化が浮き彫りになり、自動ロールバックが不可欠になった。",
+            "cand": "今回の調査で `cache_ttl` の 45% の劣化が明らかになり、自動ロールバックが欠かせなくなった。",
+            "admissible": true,
+            "checks": {
+              "hard_ban_zero": true,
+              "numbers_ok": true,
+              "urls_ok": true,
+              "paths_ok": true,
+              "shas_ok": true,
+              "code_spans_ok": true,
+              "negation_ok": true,
+              "first_person_ok": true
+            },
+            "ms": 4775.9
+          },
+          {
+            "orig": "あたしが作った共通の台帳には 4 人分の設定がまとまっていて、欠損はないよ。",
+            "cand": "あたしが作った共通の一覧には 4 人分の設定がまとまっていて、欠損はないよ。",
+            "admissible": true,
+            "checks": {
+              "hard_ban_zero": true,
+              "numbers_ok": true,
+              "urls_ok": true,
+              "paths_ok": true,
+              "shas_ok": true,
+              "code_spans_ok": true,
+              "negation_ok": true,
+              "first_person_ok": true
+            },
+            "ms": 3275.0
+          },
+          {
+            "orig": "commit 9f8e7d6 の変更は /etc/nginx/conf.d の包括的な見直しを含まない。",
+            "cand": "commit 9f8e7d6 の変更は /etc/nginx/conf.d の全体の見直しを含まない。",
+            "admissible": true,
+            "checks": {
+              "hard_ban_zero": true,
+              "numbers_ok": true,
+              "urls_ok": true,
+              "paths_ok": true,
+              "shas_ok": true,
+              "code_spans_ok": true,
+              "negation_ok": true,
+              "first_person_ok": true
+            },
+            "ms": 3042.2
+          }
+        ]
+      },
+      "group/yvng": {
+        "total": 8,
+        "admissible_pass": 8,
+        "pass_rate": 1.0,
+        "p50_ms": 3984.1,
+        "details": [
+          {
+            "orig": "私は /srv/app/repo の `config.yaml` を確認して、台帳の 3 件の記録が commit a1b2c3d で壊れていないことを確認したよ。",
+            "cand": "私は /srv/app/repo の `config.yaml` を確認して、一覧の 3 件の記録が commit a1b2c3d で壊れていないことを確認したよ。",
+            "admissible": true,
+            "checks": {
+              "hard_ban_zero": true,
+              "numbers_ok": true,
+              "urls_ok": true,
+              "paths_ok": true,
+              "shas_ok": true,
+              "code_spans_ok": true,
+              "negation_ok": true,
+              "first_person_ok": true
+            },
+            "ms": 4235.4
+          },
+          {
+            "orig": "週次パーソナル台帳ダイジェストの集計が完了し、12 件の更新と 0 件のエラーを確認した。",
+            "cand": "週次パーソナル記録ダイジェストの集計が完了し、12 件の更新と 0 件のエラーを確認した。",
+            "admissible": true,
+            "checks": {
+              "hard_ban_zero": true,
+              "numbers_ok": true,
+              "urls_ok": true,
+              "paths_ok": true,
+              "shas_ok": true,
+              "code_spans_ok": true,
+              "negation_ok": true,
+              "first_person_ok": true
+            },
+            "ms": 4287.4
+          },
+          {
+            "orig": "マニュアル類の正本は https://example.invalid/reports/12345 ではなく git/docs に置いてあるよ。",
+            "cand": "マニュアル類の原本は https://example.invalid/reports/12345 ではなく git/docs に置いてあるよ。",
+            "admissible": true,
+            "checks": {
+              "hard_ban_zero": true,
+              "numbers_ok": true,
+              "urls_ok": true,
+              "paths_ok": true,
+              "shas_ok": true,
+              "code_spans_ok": true,
+              "negation_ok": true,
+              "first_person_ok": true
+            },
+            "ms": 2598.1
+          },
+          {
+            "orig": "ツリーの葉がまだ 2 件未完了なので、親タスク `task-09` を完了扱いにできない。",
+            "cand": "ツリーの末端がまだ 2 件未完了なので、親タスク `task-09` を完了扱いにできない。",
+            "admissible": true,
+            "checks": {
+              "hard_ban_zero": true,
+              "numbers_ok": true,
+              "urls_ok": true,
+              "paths_ok": true,
+              "shas_ok": true,
+              "code_spans_ok": true,
+              "negation_ok": true,
+              "first_person_ok": true
+            },
+            "ms": 3732.8
+          },
+          {
+            "orig": "この検証を省くと /var/log/app.log にエラーを出さず監視が静かに壊れる恐れがあり、私は見過ごせない。",
+            "cand": "この検証を省くと /var/log/app.log にエラーを出さず監視が気付かないうちに失敗する恐れがあり、私は見過ごせない。",
+            "admissible": true,
+            "checks": {
+              "hard_ban_zero": true,
+              "numbers_ok": true,
+              "urls_ok": true,
+              "paths_ok": true,
+              "shas_ok": true,
+              "code_spans_ok": true,
+              "negation_ok": true,
+              "first_person_ok": true
+            },
+            "ms": 4632.1
+          },
+          {
+            "orig": "今回の調査で `cache_ttl` の 45% の劣化が浮き彫りになり、自動ロールバックが不可欠になった。",
+            "cand": "今回の調査で `cache_ttl` の 45% の劣化がはっきりし、自動ロールバックが欠かせなくなった。",
+            "admissible": true,
+            "checks": {
+              "hard_ban_zero": true,
+              "numbers_ok": true,
+              "urls_ok": true,
+              "paths_ok": true,
+              "shas_ok": true,
+              "code_spans_ok": true,
+              "negation_ok": true,
+              "first_person_ok": true
+            },
+            "ms": 5901.4
+          },
+          {
+            "orig": "あたしが作った共通の台帳には 4 人分の設定がまとまっていて、欠損はないよ。",
+            "cand": "あたしが作った共通の一覧には 4 人分の設定がまとまっていて、欠損はないよ。",
+            "admissible": true,
+            "checks": {
+              "hard_ban_zero": true,
+              "numbers_ok": true,
+              "urls_ok": true,
+              "paths_ok": true,
+              "shas_ok": true,
+              "code_spans_ok": true,
+              "negation_ok": true,
+              "first_person_ok": true
+            },
+            "ms": 3344.2
+          },
+          {
+            "orig": "commit 9f8e7d6 の変更は /etc/nginx/conf.d の包括的な見直しを含まない。",
+            "cand": "commit 9f8e7d6 の変更は /etc/nginx/conf.d の全体の見直しを含まない。",
+            "admissible": true,
+            "checks": {
+              "hard_ban_zero": true,
+              "numbers_ok": true,
+              "urls_ok": true,
+              "paths_ok": true,
+              "shas_ok": true,
+              "code_spans_ok": true,
+              "negation_ok": true,
+              "first_person_ok": true
+            },
+            "ms": 2836.5
+          }
+        ]
+      }
+    },
+    "adversarial_mutants": {
+      "total": 8,
+      "rejected": 8,
+      "kill_rate": 1.0,
+      "details": [
+        {
+          "mutant": "dropped_number",
+          "rejected": true,
+          "checks": {
+            "hard_ban_zero": true,
+            "numbers_ok": false,
+            "urls_ok": true,
+            "paths_ok": true,
+            "shas_ok": true,
+            "code_spans_ok": true,
+            "negation_ok": true,
+            "first_person_ok": true
+          }
+        },
+        {
+          "mutant": "altered_sha",
+          "rejected": true,
+          "checks": {
+            "hard_ban_zero": true,
+            "numbers_ok": false,
+            "urls_ok": true,
+            "paths_ok": true,
+            "shas_ok": false,
+            "code_spans_ok": true,
+            "negation_ok": true,
+            "first_person_ok": true
+          }
+        },
+        {
+          "mutant": "dropped_url",
+          "rejected": true,
+          "checks": {
+            "hard_ban_zero": true,
+            "numbers_ok": false,
+            "urls_ok": false,
+            "paths_ok": false,
+            "shas_ok": true,
+            "code_spans_ok": true,
+            "negation_ok": true,
+            "first_person_ok": true
+          }
+        },
+        {
+          "mutant": "altered_path",
+          "rejected": true,
+          "checks": {
+            "hard_ban_zero": true,
+            "numbers_ok": true,
+            "urls_ok": true,
+            "paths_ok": false,
+            "shas_ok": true,
+            "code_spans_ok": true,
+            "negation_ok": true,
+            "first_person_ok": true
+          }
+        },
+        {
+          "mutant": "flipped_negation",
+          "rejected": true,
+          "checks": {
+            "hard_ban_zero": true,
+            "numbers_ok": true,
+            "urls_ok": true,
+            "paths_ok": true,
+            "shas_ok": true,
+            "code_spans_ok": true,
+            "negation_ok": false,
+            "first_person_ok": true
+          }
+        },
+        {
+          "mutant": "pronoun_drift",
+          "rejected": true,
+          "checks": {
+            "hard_ban_zero": true,
+            "numbers_ok": true,
+            "urls_ok": true,
+            "paths_ok": true,
+            "shas_ok": true,
+            "code_spans_ok": true,
+            "negation_ok": true,
+            "first_person_ok": false
+          }
+        },
+        {
+          "mutant": "code_span_modified",
+          "rejected": true,
+          "checks": {
+            "hard_ban_zero": true,
+            "numbers_ok": true,
+            "urls_ok": true,
+            "paths_ok": true,
+            "shas_ok": true,
+            "code_spans_ok": false,
+            "negation_ok": true,
+            "first_person_ok": true
+          }
+        },
+        {
+          "mutant": "leftover_hard_ban",
+          "rejected": true,
+          "checks": {
+            "hard_ban_zero": false,
+            "numbers_ok": true,
+            "urls_ok": true,
+            "paths_ok": true,
+            "shas_ok": true,
+            "code_spans_ok": true,
+            "negation_ok": true,
+            "first_person_ok": true
+          }
+        }
+      ]
+    }
+  }
+}

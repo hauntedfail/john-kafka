@@ -1,0 +1,10 @@
+name = "john-kafka-spec"
+version = "0.1.0"
+defaultTargets = ["JohnKafkaSpec", "john-kafka-kernel"]
+
+[[lean_lib]]
+name = "JohnKafkaSpec"
+
+[[lean_exe]]
+name = "john-kafka-kernel"
+root = "JohnKafkaSpec.Kernel"

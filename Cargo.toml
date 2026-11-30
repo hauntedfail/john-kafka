@@ -1,0 +1,21 @@
+[package]
+name = "john-kafka"
+version = "0.1.0"
+edition = "2021"
+description = "Deterministic Rust engine and Lean 4 formal decision kernel for eliminating Japanese AI-isms and AI prose calques across multi-agent harnesses."
+license = "MIT"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

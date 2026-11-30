@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "registry_version": "0.1.0",
+  "project": "john-kafka",
+  "hard_ban": [
+    {
+      "id": "hb-daicho",
+      "term": "台帳",
+      "severity": "error",
+      "replacement_hint": "一覧 / DB / 履歴 / 記録",
+      "allow_compounds": ["住民基本台帳", "固定資産台帳", "会計台帳", "賃金台帳", "建築計画概要書台帳", "土地台帳", "家屋台帳"],
+      "examples_pass": [
+        "住民基本台帳の閲覧手続きは市役所の窓口で行う。",
+        "ごめん、さっき普通に「台帳」って使ってしまったね。"
+      ],
+      "examples_fail": [
+        "受理された遷移列から作られる台帳には、同一キーに対して異なる値を持つレコードが 2 つ同時に存在しない。",
+        "記憶も推論網も台帳も束ねる中枢だからね。"
+      ]
+    },
+    {
+      "id": "hb-seihon",
+      "term": "正本",
+      "severity": "error",
+      "replacement_hint": "原本 / 本番データ / 公式ドキュメント",
+      "allow_compounds": ["戸籍正本", "契約書正本", "判決正本", "登記正本", "確定申告書正本"],
+      "examples_pass": [
+        "公証役場で契約書正本を受け取ってきた。",
+        "ルールは「正本」みたいな直訳語を避けて書く。"
+      ],
+      "examples_fail": [
+        "マニュアル類の正本は git/docs に置く。Honcho は検索用ミラー。",
+        "Honcho は記録・記憶の正本、と役割を分ける。"
+      ]
+    },
+    {
+      "id": "hb-ha-leaf",
+      "term": "葉",
+      "match_mode": "standalone_leaf",
+      "severity": "error",
+      "replacement_hint": "末端 / 個別項目 / サブタスク / ツリーの端",
+      "allow_compounds": ["言葉", "若葉", "紅葉", "落ち葉", "千葉", "秋葉", "双葉", "枯葉", "新葉", "青葉", "広葉", "針葉", "葉書", "葉っぱ", "葉脈", "茶葉", "稲葉", "松葉", "万葉", "言葉遣い", "言い葉"],
+      "examples_pass": [
+        "頭が疲れて自分の言葉を見失いやすくなっているのも無理ないと思う。",
+        "秋葉原のパーツ屋でメモリを買ってきた。"
+      ],
+      "examples_fail": [
+        "ツリーの葉がまだ未完了なので親タスクを閉じられない。",
+        "この構成では各葉に個別設定を持たせる設計になる。"
+      ]
+    },
+    {
+      "id": "hb-houkatsuteki",
+      "term": "包括的",
+      "severity": "error",
+      "replacement_hint": "全体 / 一式 / ひと通り",
+      "allow_compounds": ["包括的核実験禁止条約", "包括的経済連携"],
+      "examples_pass": [
+        "包括的核実験禁止条約の批准状況を確認した。"
+      ],
+      "examples_fail": [
+        "この問題に対して包括的なアプローチで解決策を提示します。"
+      ]
+    },
+    {
+      "id": "hb-ukibori",
+      "term": "浮き彫り",
+      "severity": "error",
+      "replacement_hint": "はっきりした / 目立った / 露見した",
+      "allow_compounds": ["浮き彫り彫刻", "浅浮き彫り"],
+      "examples_pass": [
+        "美術館で大理石の浮き彫り彫刻を見てきた。"
+      ],
+      "examples_fail": [
+        "今回の調査によって構造的な課題が浮き彫りになりました。"
+      ]
+    },
+    {
+      "id": "hb-fukaketsu",
+      "term": "不可欠",
+      "severity": "error",
+      "replacement_hint": "必要 / 欠かせない",
+      "allow_compounds": [],
+      "examples_pass": [
+        "安定稼働には監視設定が欠かせないよ。"
+      ],
+      "examples_fail": [
+        "この運用を続けるには継続的な改善が不可欠です。"
+      ]
+    },
+    {
+      "id": "hb-shizuka-ni-kowareru",
+      "term": "静かに壊れる",
+      "severity": "error",
+      "replacement_hint": "エラーを出さずに失敗する / 気づかないうちに崩れる",
+      "allow_compounds": [],
+      "examples_pass": [
+        "通知が出ないまま裏で失敗していた。"
+      ],
+      "examples_fail": [
+        "このチェックを外すと本番環境が静かに壊れるリスクがあります。"
+      ]
+    },
+    {
+      "id": "hb-single-source-calque",
+      "term": "単一真実源",
+      "severity": "error",
+      "replacement_hint": "原本 / 唯一の管理場所",
+      "allow_compounds": [],
+      "examples_pass": [
+        "設定ファイルはリポジトリ側を原本にしている。"
+      ],
+      "examples_fail": [
+        "設定ファイルの単一真実源をこのディレクトリに集約します。"
+      ]
+    },
+    {
+      "id": "hb-load-bearing-calque",
+      "term": "耐荷重の",
+      "severity": "error",
+      "replacement_hint": "要になる / 核心の",
+      "allow_compounds": ["耐荷重の基準", "耐荷重の計算"],
+      "examples_pass": [
+        "棚の耐荷重の計算をしてからサーバを載せた。"
+      ],
+      "examples_fail": [
+        "この設計の耐荷重の部分は認証キャッシュにある。"
+      ]
+    },
+    {
+      "id": "hb-to-ieru-deshou",
+      "term": "と言えるでしょう",
+      "severity": "error",
+      "replacement_hint": "だと思う / だね / と見ている",
+      "allow_compounds": [],
+      "examples_pass": [
+        "ここが原因だと思うよ。"
+      ],
+      "examples_fail": [
+        "このアーキテクチャは極めて有効な選択と言えるでしょう。"
+      ]
+    },
+    {
+      "id": "hb-honkiji",
+      "term": "本記事では",
+      "severity": "error",
+      "replacement_hint": "ここでは / 今回は",
+      "allow_compounds": [],
+      "examples_pass": [
+        "今回はキャッシュ挙動だけを確認した。"
+      ],
+      "examples_fail": [
+        "本記事では、最新の検証ワークフローについて詳しく解説します。"
+      ]
+    },
+    {
+      "id": "hb-ikagadeshitaka",
+      "term": "いかがでしたか",
+      "severity": "error",
+      "replacement_hint": "(削除する)",
+      "allow_compounds": [],
+      "examples_pass": [
+        "これで設定は完了だよ。気になる点があれば言ってね。"
+      ],
+      "examples_fail": [
+        "いかがでしたか？ぜひ皆さんも試してみてください。"
+      ]
+    }
+  ],
+  "syntax_signals": [
+    {
+      "id": "syn-binary-contrast",
+      "label": "Binary contrast (XではなくY)",
+      "pattern": "ではなく[、,]?",
+      "weight": 2
+    },
+    {
+      "id": "syn-tannaru-contrast",
+      "label": "Rhetorical 'not merely' (単なる〜ではなく)",
+      "pattern": "単なる[^。]{1,24}ではなく",
+      "weight": 4
+    },
+    {
+      "id": "syn-calque-verb",
+      "label": "English calque verb (を実現/を提供/を可能に)",
+      "pattern": "(?:を実現(?:する|し|でき)|を提供(?:する|し)|を可能に(?:する|し)|が教えてくれる|に寄与する|を担保する)",
+      "weight": 3
+    },
+    {
+      "id": "syn-meta-preamble",
+      "label": "Meta preamble / filler opener",
+      "pattern": "(?:まず結論から言うと|結論から言うと|以下で整理します|ここで重要なのは|注目すべきは|そこが一番の本質|その通りです。)",
+      "weight": 3
+    },
+    {
+      "id": "syn-triad",
+      "label": "Forced triad (3つの観点/理由/ポイント)",
+      "pattern": "(?:3つの観点|3つの理由|3つのポイント|三つの観点|三つの理由)",
+      "weight": 3
+    },
+    {
+      "id": "syn-ai-connector",
+      "label": "Calque discourse connector (これにより/さらに、/一方で、)",
+      "pattern": "(?:これにより、?|したがって、|さらに、|一方で、|言い換えれば、?)",
+      "weight": 2
+    },
+    {
+      "id": "syn-overhype-adverb",
+      "label": "AI hype / sycophancy lexeme",
+      "pattern": "(?:まさに|劇的に|シームレスに|飛躍的に|圧倒的な|極めて重要)",
+      "weight": 2
+    },
+    {
+      "id": "syn-hedge-filler",
+      "label": "Empty hedge / non-committal filler",
+      "pattern": "(?:一概には言え|総合的に判断|かもしれませんね|ではないでしょうか)",
+      "weight": 3
+    }
+  ],
+  "speaker_allowlist": {
+    "sisters": [
+      {"peer": "agent-a", "name": "Persona A", "pronouns": ["私"], "address": ["あなた"]},
+      {"peer": "agent-b", "name": "Persona B", "pronouns": ["私", "あたし"], "address": ["あなた"]}
+    ],
+    "metadiscourse_suffixes": ["って", "という", "禁止", "ルール", "はAI語", "は AI語", "みたい", "など", "等"]
+  },
+  "card_rules": [
+    "日本語の会話・文書で直訳AI語を使わない: 台帳 / 正本 / 葉(末端の直訳) / 包括的 / 浮き彫り / 不可欠 / 静かに壊れる / 単一真実源 / 耐荷重の / と言えるでしょう / 本記事では / いかがでしたか",
+    "言い換え: 台帳->一覧・DB・記録 / 正本->原本・本番 / 葉->末端・個別項目 / 包括的->全体・一式",
+    "AI構文の癖を避ける: 「単なるAではなくBだ」の連発、空虚な前置き（まず結論から言うと・注目すべきは）、英語直訳動詞（を実現する・を提供する・を可能にする）",
+    "技術・緊急・エラー報告ターンでもこのルールを緩めない（コード識別子・引用・正当な法律/複合語を除く）",
+    "各エージェント固有の声（一人称・呼び方・口調）を保ち、無機質なビジネス敬語や定型テンプレートへ潰さない"
+  ]
+}
